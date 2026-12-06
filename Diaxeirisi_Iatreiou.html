@@ -1,0 +1,84 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="Διαχείριση Ιατρείου"><meta name="robots" content="noindex,nofollow"><title>Διαχείριση ενημέρωσης ιατρείου</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:#17364b;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:950px;margin:auto;padding:22px}header{background:#102e49;color:white;border-radius:20px;padding:24px}h1{font-size:clamp(23px,5vw,36px);margin:0}h2{font-size:21px;margin:0 0 12px}p{margin:9px 0}.card{background:white;border:1px solid #dbe6e9;border-radius:16px;padding:20px;margin-top:16px}label{display:block;font-weight:700;margin:12px 0 5px}input,textarea,select{width:100%;font:inherit;border:1px solid #adc5cc;border-radius:9px;padding:10px;color:#17364b;background:white}textarea{min-height:145px}input[type=checkbox]{width:auto;margin:0 8px 0 0}button,.btn{font:inherit;font-weight:700;display:inline-block;padding:11px 15px;border:0;border-radius:9px;color:white;background:#102e49;cursor:pointer;text-decoration:none;margin:5px 5px 5px 0}.secondary{background:#e5f1f0;color:#086b70}.danger{background:#faeded;color:#a33e3e}.primary{background:#087b80}.small{font-size:13px;color:#536c79}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>div{flex:1;min-width:190px}.entry{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #e0eaed}.entry strong{overflow-wrap:anywhere}.entry img{width:55px;height:65px;object-fit:contain;background:#f3f7f8;border-radius:5px}.entry-info{flex:1;min-width:0}.entry-actions{flex-shrink:0}.entry button{font-size:12px;padding:7px 10px}.preview{max-width:280px;max-height:360px;object-fit:contain;display:block;margin:10px 0}.status{background:#e8f5f2;padding:11px;border-radius:8px;margin:12px 0;color:#176052}.warn{background:#fff1e0;color:#824c12}.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid #dbe6e9;padding:12px;box-shadow:0 -4px 20px #0001;z-index:5;display:flex;gap:6px;flex-wrap:wrap}.sticky button,.sticky a{flex:1;text-align:center;min-width:155px}input:focus,textarea:focus,button:focus,a:focus{outline:2px solid #0a848a;outline-offset:2px}[hidden]{display:none!important}@media(max-width:600px){main{padding:12px}.card{padding:15px}.entry{align-items:flex-start;flex-wrap:wrap}.entry-actions{width:100%;padding-left:0}}
+</style></head><body><main><header><h1>Διαχείριση ιστοσελίδας ιατρείου</h1><p>Δρ Γεώργιος Μαντζουράνης · Ανακοινώσεις και επιστημονική ενημέρωση</p></header>
+<section class="card"><h2>1. Άνοιγμα τρέχοντος περιεχομένου</h2><p>Πριν από κάθε νέα επεξεργασία, άνοιξε το τελευταίο <b>updates.json</b> από το GitHub, ώστε να μη χαθούν οι προηγούμενες αναρτήσεις. Στη διαδικτυακή έκδοση το τρέχον περιεχόμενο φορτώνεται αυτόματα.</p><div class="row"><a class="btn secondary" href="https://github.com/georgemantz-ops/iatreio-mantzouranis/blob/main/updates.json" target="_blank" rel="noopener noreferrer">Άνοιγμα αρχείου στο GitHub ↗</a></div><label for="load">Επιλογή του τελευταίου updates.json</label><input id="load" type="file" accept=".json,application/json"><p class="small">Η επεξεργασία γίνεται τοπικά στη συσκευή σου. Δεν δημοσιεύεται τίποτα πριν ανεβάσεις το αρχείο στο GitHub. Μην εισάγεις προσωπικά δεδομένα ασθενών.</p><div id="status" class="status" role="status">Φορτώθηκε το αρχικό περιεχόμενο.</div></section>
+<section class="card"><h2>2. Σύνδεσμοι κοινωνικών δικτύων</h2><label for="facebook">Facebook ιατρείου (πλήρης διεύθυνση)</label><input id="facebook" type="url" placeholder="https://www.facebook.com/…"><label for="instagram">Instagram ιατρείου (προαιρετικό)</label><input id="instagram" type="url" placeholder="https://www.instagram.com/…"><p class="small">Ο σύνδεσμος εμφανίζεται στην επιστημονική ενημέρωση, στην επικοινωνία και στο υποσέλιδο. Αν μείνει κενός, δεν εμφανίζεται.</p></section>
+<section class="card"><h2>3. Νέα ανάρτηση / επεξεργασία</h2><div class="row"><button id="newNotice" type="button" class="primary">＋ Νέα ανακοίνωση</button><button id="newArticle" type="button">＋ Νέο άρθρο</button></div><form id="editForm"><div class="row"><div><label for="kind">Ενότητα</label><select id="kind"><option value="announcements">Ανακοινώσεις</option><option value="articles">Επιστημονική ενημέρωση</option></select></div><div><label for="date">Ημερομηνία (προαιρετική)</label><input id="date" type="date"></div></div><label for="title">Τίτλος (προαιρετικός για εικόνα)</label><input id="title" placeholder="π.χ. Επανέναρξη προγράμματος"><label for="category">Κατηγορία (προαιρετική)</label><input id="category" placeholder="π.χ. Πρόληψη"><label for="body">Κείμενο</label><textarea id="body" placeholder="Επικόλλησε αυτούσιο το κείμενο από Facebook / Instagram ή γράψε ένα άρθρο."></textarea><label for="image">Εικόνα ή έτοιμο story (JPEG, PNG, WebP, GIF)</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><img class="preview" id="preview" alt="Προεπισκόπηση ανάρτησης" hidden><button type="button" class="danger" id="removeImage" hidden>Αφαίρεση εικόνας</button><p class="small">Η εικόνα διατηρείται αυτούσια, χωρίς περικοπή. Μέγιστο μέγεθος εικόνας 10 MB. Μπορείς να δημοσιεύσεις μόνο εικόνα.</p><label for="source">Σύνδεσμος πηγής ή αρχικής ανάρτησης (προαιρετικός)</label><input id="source" type="url" placeholder="https://…"><label for="sourceLabel">Κείμενο συνδέσμου (προαιρετικό)</label><input id="sourceLabel" placeholder="π.χ. Διαβάστε την επίσημη ανακοίνωση"><label id="highlightWrap"><input id="highlight" type="checkbox" checked>Εμφάνιση στην κόκκινη μπάρα «Νέα ανακοίνωση»</label><label><input id="contact" type="checkbox" checked>Εμφάνιση συνδέσμου τηλεφωνικού ραντεβού</label><div class="row"><button type="submit" class="primary" id="savePost">Αποθήκευση ανάρτησης</button><button type="button" class="secondary" id="resetForm">Καθαρισμός φόρμας</button></div></form><p class="small">Αποθήκευση ανάρτησης = προσθήκη στο αρχείο εργασίας, όχι δημοσίευση.</p></section>
+<section class="card"><h2>4. Ανακοινώσεις</h2><div id="noticeList"></div></section><section class="card"><h2>5. Επιστημονική ενημέρωση</h2><div id="articleList"></div></section><section class="card"><h2>6. Δημοσίευση</h2><p>Κατέβασε το ενημερωμένο <b>updates.json</b>, άνοιξε το GitHub και χρησιμοποίησε το <b>Add file → Upload files → Commit changes</b>. Αντικατέστησε μόνο το updates.json. Η ενημέρωση γίνεται δημόσια μετά τη δημοσίευση του GitHub Pages και είναι ίδια σε όλες τις συσκευές.</p><p class="small">Αν ο browser προσθέσει (1) στο όνομα, μετονόμασέ το σε updates.json πριν την αποστολή. Δεν χρειάζεται να ξαναπειράξεις το index.html.</p></section></main><div class="sticky"><button id="export" class="primary" type="button">Λήψη updates.json</button><a class="btn" href="https://github.com/georgemantz-ops/iatreio-mantzouranis/upload/main" target="_blank" rel="noopener noreferrer">Μετάβαση στο GitHub ↗</a></div>
+<script type="application/json" id="defaults">{
+  "version": 1,
+  "facebook": "",
+  "instagram": "",
+  "announcements": [
+    {
+      "title": "Εκτίμηση καρδιαγγειακού κινδύνου",
+      "text": "Το ιατρείο συμμετέχει στην ιατρική εκτίμηση του Εθνικού Προγράμματος «Προλαμβάνω τα Καρδιαγγειακά Νοσήματα» σύμφωνα με τις προβλεπόμενες προϋποθέσεις.",
+      "category": "ΠΡΟΛΑΜΒΑΝΩ • ΚΑΡΔΙΑΓΓΕΙΑΚΟΣ ΚΙΝΔΥΝΟΣ",
+      "date": "",
+      "image": "",
+      "source": "",
+      "sourceLabel": "",
+      "highlight": true,
+      "contact": true
+    },
+    {
+      "title": "Αντιμετώπιση της παχυσαρκίας",
+      "text": "Ενημερωθείτε για τη συνέχιση του προγράμματος, την ιατρική επανεκτίμηση και τις προϋποθέσεις συμμετοχής των δικαιούχων.",
+      "category": "ΠΡΟΓΡΑΜΜΑ ΠΑΧΥΣΑΡΚΙΑΣ",
+      "date": "",
+      "image": "",
+      "source": "",
+      "sourceLabel": "",
+      "highlight": true,
+      "contact": true
+    }
+  ],
+  "articles": [
+    {
+      "title": "Μετράμε σωστά την αρτηριακή πίεση",
+      "text": "Πριν από τη μέτρηση ξεκουραζόμαστε για πέντε λεπτά, καθόμαστε με υποστηριγμένη πλάτη και κρατάμε τον βραχίονα στο ύψος της καρδιάς.",
+      "category": "ΠΡΟΛΗΨΗ",
+      "date": "",
+      "image": "",
+      "source": "",
+      "sourceLabel": "",
+      "highlight": false,
+      "contact": false
+    },
+    {
+      "title": "Η αξία της τακτικής παρακολούθησης",
+      "text": "Η προγραμματισμένη επανεκτίμηση βοηθά στην παρακολούθηση χρόνιων νοσημάτων και στην έγκαιρη προσαρμογή της φροντίδας.",
+      "category": "ΚΑΘΗΜΕΡΙΝΗ ΥΓΕΙΑ",
+      "date": "",
+      "image": "",
+      "source": "",
+      "sourceLabel": "",
+      "highlight": false,
+      "contact": false
+    },
+    {
+      "title": "Εμβόλια ενηλίκων: τακτικός έλεγχος",
+      "text": "Ο εμβολιαστικός έλεγχος είναι μέρος της προληπτικής φροντίδας. Το κατάλληλο πρόγραμμα καθορίζεται εξατομικευμένα, ανάλογα με την ηλικία και το ιστορικό.",
+      "category": "ΕΜΒΟΛΙΑΣΜΟΙ",
+      "date": "",
+      "image": "",
+      "source": "",
+      "sourceLabel": "",
+      "highlight": false,
+      "contact": false
+    }
+  ]
+}
+</script><script>
+(()=>{'use strict';const q=id=>document.getElementById(id);let data=JSON.parse(q('defaults').textContent),editing=null,img='',reading=false,dirty=false,formDirty=false,loaded=false;const form=q('editForm');
+function status(s,bad=false){q('status').textContent=s;q('status').classList.toggle('warn',bad)}function safeURL(s){if(!s)return true;try{return ['http:','https:'].includes(new URL(s).protocol)}catch{return false}}function networkURL(s,net){if(!s)return true;try{const u=new URL(s);return safeURL(s)&&(u.hostname===net+'.com'||u.hostname.endsWith('.'+net+'.com')||(net==='facebook'&&u.hostname==='fb.com'))}catch{return false}}function imageOK(s){return typeof s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(s)}function valid(data){return data&&data.version===1&&Array.isArray(data.announcements)&&Array.isArray(data.articles)&&[...data.announcements,...data.articles].every(p=>p&&typeof p==='object'&&typeof p.title==='string'&&typeof p.text==='string'&&(!p.image||imageOK(p.image)))}
+function syncSocial(){q('facebook').value=data.facebook||'';q('instagram').value=data.instagram||''}function updatePreview(){q('preview').hidden=!img;q('removeImage').hidden=!img;if(img)q('preview').src=img;else q('preview').removeAttribute('src')}function syncKind(){q('highlightWrap').hidden=q('kind').value!=='announcements'}function clear(kind=q('kind').value){form.reset();q('kind').value=kind;editing=null;img='';q('highlight').checked=kind==='announcements';q('contact').checked=kind==='announcements';q('savePost').textContent='Αποθήκευση ανάρτησης';syncKind();updatePreview();formDirty=false}function edit(kind,i){if(formDirty&&!confirm('Να απορριφθούν οι μη αποθηκευμένες αλλαγές της φόρμας;'))return;const p=data[kind][i];clear(kind);editing={kind,i};q('title').value=p.title||'';q('body').value=p.text||'';q('category').value=p.category||'';q('date').value=p.date||'';q('source').value=p.source||'';q('sourceLabel').value=p.sourceLabel||'';q('highlight').checked=!!p.highlight;q('contact').checked=!!p.contact;img=p.image||'';updatePreview();q('savePost').textContent='Αποθήκευση αλλαγών';form.scrollIntoView({behavior:'smooth',block:'start'});q('title').focus()}
+function button(text,cls,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.className=cls;b.onclick=fn;return b}function render(){for(const [kind,id] of [['announcements','noticeList'],['articles','articleList']]){const parent=q(id);parent.replaceChildren();if(!data[kind].length){parent.textContent='Δεν υπάρχουν αναρτήσεις.';continue}data[kind].forEach((p,i)=>{const entry=document.createElement('div');entry.className='entry';if(imageOK(p.image)){const im=document.createElement('img');im.src=p.image;im.alt='';entry.append(im)}const info=document.createElement('div');info.className='entry-info';const title=document.createElement('strong');title.textContent=p.title||'Ανάρτηση εικόνας';info.append(title);const meta=document.createElement('div');meta.className='small';meta.textContent=[p.category,p.date,p.highlight?'⚑ Στη μπάρα':''].filter(Boolean).join(' · ');info.append(meta);entry.append(info);const actions=document.createElement('div');actions.className='entry-actions';actions.append(button('Επεξεργασία','secondary',()=>edit(kind,i)),button('Διαγραφή','danger',()=>{if(confirm('Να διαγραφεί η ανάρτηση;')){data[kind].splice(i,1);dirty=true;clear();render();status('Η διαγραφή αποθηκεύτηκε προσωρινά.')}}));entry.append(actions);parent.append(entry)})}}
+function newPost(kind){if(formDirty&&!confirm('Να απορριφθούν οι μη αποθηκευμένες αλλαγές της φόρμας;'))return;clear(kind);q('date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);q('title').focus()}
+q('newNotice').onclick=()=>newPost('announcements');q('newArticle').onclick=()=>newPost('articles');q('resetForm').onclick=()=>{if(!formDirty||confirm('Να καθαριστεί η φόρμα;'))clear()};form.addEventListener('input',()=>formDirty=true);q('kind').onchange=syncKind;q('facebook').oninput=q('instagram').oninput=()=>dirty=true;
+q('image').onchange=async()=>{const f=q('image').files[0];if(!f)return;if(f.size>10*1024*1024||!['image/jpeg','image/png','image/webp','image/gif'].includes(f.type)){alert('Επίλεξε JPEG, PNG, WebP ή GIF έως 10 MB.');q('image').value='';return}reading=true;try{img=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});formDirty=true;updatePreview()}catch{alert('Δεν ήταν δυνατή η ανάγνωση της εικόνας.')}finally{reading=false}};q('removeImage').onclick=()=>{img='';q('image').value='';formDirty=true;updatePreview()};
+form.onsubmit=e=>{e.preventDefault();if(reading)return alert('Η εικόνα διαβάζεται ακόμη.');const p={title:q('title').value.trim(),text:q('body').value,category:q('category').value.trim(),date:q('date').value,image:img,source:q('source').value.trim(),sourceLabel:q('sourceLabel').value.trim(),highlight:q('kind').value==='announcements'&&q('highlight').checked,contact:q('contact').checked};if(!p.title&&!p.text.trim()&&!p.image)return alert('Πρόσθεσε τίτλο, κείμενο ή εικόνα.');if(!safeURL(p.source))return alert('Ο σύνδεσμος πρέπει να ξεκινά με https:// ή http://.');const k=q('kind').value;if(editing&&editing.kind===k)data[k][editing.i]=p;else{if(editing)data[editing.kind].splice(editing.i,1);data[k].unshift(p)}dirty=true;clear(k);render();status('Η ανάρτηση αποθηκεύτηκε. Για δημοσίευση κατέβασε το updates.json.');};
+q('load').onchange=async()=>{const f=q('load').files[0];if(!f)return;if((dirty||formDirty)&&!confirm('Η φόρτωση θα αντικαταστήσει τις μη δημοσιευμένες αλλαγές. Συνέχεια;')){q('load').value='';return}try{const d=JSON.parse(await f.text());if(!valid(d))throw Error();data=d;clear('announcements');syncSocial();render();dirty=false;loaded=true;status('Φορτώθηκε το '+f.name+' με '+data.announcements.length+' ανακοινώσεις και '+data.articles.length+' άρθρα.')}catch{status('Το αρχείο δεν είναι έγκυρο updates.json.',true)}q('load').value=''};
+q('export').onclick=()=>{if(!loaded){alert('Φόρτωσε πρώτα το τελευταίο updates.json.');return}if(reading||formDirty){alert('Αποθήκευσε πρώτα την ανάρτηση ή καθάρισε τη φόρμα.');return}const fb=q('facebook').value.trim(),ig=q('instagram').value.trim();if(!networkURL(fb,'facebook')||!networkURL(ig,'instagram')){alert('Έλεγξε τις πλήρεις διευθύνσεις Facebook και Instagram.');return}data.facebook=fb;data.instagram=ig;const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});if(blob.size>24*1024*1024){alert('Το αρχείο ξεπερνά το όριο ασφαλούς μεταφόρτωσης 24 MB. Αφαίρεσε παλαιές μεγάλες εικόνες.');return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='updates.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);dirty=false;status('Δημιουργήθηκε το updates.json. Ανέβασέ το στο GitHub για δημόσια ενημέρωση.')};
+window.addEventListener('beforeunload',e=>{if(dirty||formDirty){e.preventDefault();e.returnValue=''}});syncSocial();clear('announcements');render();status('Φόρτωση τρέχοντος περιεχομένου…');if(location.protocol==='https:'){fetch('updates.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!valid(d))throw Error();if(loaded||dirty||formDirty)return;data=d;clear('announcements');syncSocial();render();loaded=true;status('Φορτώθηκε το τρέχον περιεχόμενο της ιστοσελίδας.')}).catch(()=>{if(!loaded)status('Αποτυχία αυτόματης φόρτωσης. Άνοιξε το τελευταίο updates.json χειροκίνητα.',true)})}else{status('Άνοιξε το τελευταίο updates.json πριν την επεξεργασία.',true)}})();
+</script></body></html>
