@@ -190,6 +190,28 @@ html:not(.js) .photo-viewport{overflow:hidden}html:not(.js) .photo-track{animati
 .nutrition-plate { max-width: 520px; margin: 12px 0; }
 .nutrition-plate img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .post-more summary { width: fit-content; margin: 12px 0; padding: 8px 14px; border: 1px solid #126468; border-radius: 8px; color: #126468; font-weight: 700; cursor: pointer; }
+#about .about-grid { gap: clamp(24px, 5vw, 56px); }
+#about .doctor-photo { display: block; }
+#about .heading { line-height: 1.12; margin: 10px 0 16px; }
+#about .bio-lead { margin: 0 0 14px; }
+#about .bio-lead, #about .intro { max-width: 62ch; }
+#about .doctor-bio summary {
+  min-height: 44px;
+  padding: 10px 16px;
+  margin: 16px 0 0;
+  background: #126468;
+  color: #fff;
+}
+#about .doctor-bio summary:hover { background: #0e5054; }
+#about .doctor-bio summary:focus-visible { outline: 2px solid #0e5054; outline-offset: 3px; }
+#about .doctor-bio[open] summary { margin-bottom: 16px; }
+#about .bio-points { margin-top: 20px; }
+@media (max-width: 640px) {
+  #about .about-grid { gap: 24px; }
+  #about .doctor-photo { height: clamp(220px, 68vw, 320px); }
+  #about .heading { font-size: clamp(30px, 7.6vw, 39px); }
+  #about .bio-lead, #about .intro { font-size: 17px; line-height: 1.65; }
+}
 .article-card.text-first .post-media { width: min(112px, 100%); margin: 12px 0; }
 .article-card.text-first .post-media img { max-height: 124px; }
 
