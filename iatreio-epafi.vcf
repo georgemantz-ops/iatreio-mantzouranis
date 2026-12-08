@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Μαντζουράνης;Γεώργιος;;Δρ;
+FN:Δρ Γεώργιος Μαντζουράνης
+ORG:Ιατρείο Δρ Γεωργίου Μαντζουράνη
+TEL;TYPE=WORK,VOICE:+302610313141
+TEL;TYPE=CELL,VOICE:+306906611475
+ADR;TYPE=WORK:;;Αγίου Ιωάννη Πράτσικα 87;Πάτρα;;263
+ 34;Ελλάδα
+URL:https://georgemantz-ops.github.io/iatreio-mantzouranis/
+END:VCARD
