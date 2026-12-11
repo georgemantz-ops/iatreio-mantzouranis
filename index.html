@@ -713,7 +713,7 @@ html:not(.js) .photo-viewport{overflow:hidden}html:not(.js) .photo-track{animati
    const clone=e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('inert','');const img=c.querySelector('img');if(img){if(img.alt.startsWith('Η είσοδος του ιατρείου'))c.setAttribute('data-reel-entrance','');img.alt='';}return c;};
    track.prepend(...originals.map(clone));track.append(...originals.map(clone));
    const cards=Array.from(track.children), center=n, dots=options.dots||[];
-   let selected=0, motion=0,busy=false, settle=0, auto=!reduce.matches, notBefore=Date.now()+4200, restoring=0;
+   let selected=0, motion=0,busy=false, settle=0, auto=!reduce.matches, notBefore=Date.now()+3000, restoring=0;
    const left=i=>{const v=view.getBoundingClientRect();return Math.round(cards[i].getBoundingClientRect().left-v.left+view.scrollLeft-view.clientLeft);};
    function label(i){selected=mod(i,n);dots.forEach((b,j)=>b.setAttribute('aria-current',j===selected?'true':'false'));if(options.counter)options.counter.textContent=(selected+1)+' / '+n;}
    function buttons(){play.textContent=auto?'Ⅱ':'▶';play.setAttribute('aria-label',(auto?'Παύση':'Έναρξη')+' αυτόματης κύλισης '+(options.name||'φωτογραφιών'));}
@@ -736,14 +736,14 @@ html:not(.js) .photo-viewport{overflow:hidden}html:not(.js) .photo-track{animati
    function interact(){notBefore=Date.now()+8500;}
    function step(d,manual){if(manual)interact();const p=busy?center+selected:nearest();const target=p+d;if(target>=0&&target<cards.length)move(target);else{jump(center+selected);move(center+selected+d);}}
    prev.addEventListener('click',()=>step(-1,true));next.addEventListener('click',()=>step(1,true));
-   play.addEventListener('click',()=>{auto=!auto;notBefore=Date.now()+3600;buttons();});
+   play.addEventListener('click',()=>{auto=!auto;notBefore=Date.now()+3000;buttons();});
    dots.forEach((b,i)=>b.addEventListener('click',()=>{interact();move(center+i);}));
    view.addEventListener('pointerdown',()=>{interact();if(busy)cancel();},{passive:true});
    view.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1,true);}});
    view.addEventListener('scroll',()=>{if(busy)return;clearTimeout(settle);settle=setTimeout(normalize,160);},{passive:true});
    window.addEventListener('resize',()=>{cancel();jump(center+selected);},{passive:true});
    reduce.addEventListener('change',()=>{if(reduce.matches){auto=false;cancel();normalize();}buttons();});
-   setInterval(()=>{if(!auto||busy||document.hidden||Date.now()<notBefore)return;const r=view.getBoundingClientRect();if(r.bottom<150||r.top>innerHeight-100||view.matches(':focus-within'))return;notBefore=Date.now()+4700;step(1,false);},300);
+   setInterval(()=>{if(!auto||busy||document.hidden||Date.now()<notBefore)return;const r=view.getBoundingClientRect();if(r.bottom<150||r.top>innerHeight-100||view.matches(':focus-within'))return;notBefore=Date.now()+3000;step(1,false);},100);
    label(0);buttons();jump(center);
    if(options.controls)options.controls.hidden=false;
  }
