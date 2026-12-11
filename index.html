@@ -713,7 +713,7 @@ html:not(.js) .photo-viewport{overflow:hidden}html:not(.js) .photo-track{animati
    const clone=e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('inert','');const img=c.querySelector('img');if(img){if(img.alt.startsWith('Η είσοδος του ιατρείου'))c.setAttribute('data-reel-entrance','');img.alt='';}return c;};
    track.prepend(...originals.map(clone));track.append(...originals.map(clone));
    const cards=Array.from(track.children), center=n, dots=options.dots||[];
-   let selected=0, motion=0,busy=false, settle=0, auto=!reduce.matches, notBefore=Date.now()+5200, restoring=0;
+   let selected=0, motion=0,busy=false, settle=0, auto=!reduce.matches, notBefore=Date.now()+4200, restoring=0;
    const left=i=>{const v=view.getBoundingClientRect();return Math.round(cards[i].getBoundingClientRect().left-v.left+view.scrollLeft-view.clientLeft);};
    function label(i){selected=mod(i,n);dots.forEach((b,j)=>b.setAttribute('aria-current',j===selected?'true':'false'));if(options.counter)options.counter.textContent=(selected+1)+' / '+n;}
    function buttons(){play.textContent=auto?'Ⅱ':'▶';play.setAttribute('aria-label',(auto?'Παύση':'Έναρξη')+' αυτόματης κύλισης '+(options.name||'φωτογραφιών'));}
@@ -726,7 +726,7 @@ html:not(.js) .photo-viewport{overflow:hidden}html:not(.js) .photo-track{animati
      cancel();const start=view.scrollLeft, end=left(to);
      if(reduce.matches||Math.abs(end-start)<2){label(to-center);jump(center+selected);return;}
      busy=true;view.classList.add('clinic-reel-moving');label(to-center);
-     const t0=performance.now(), duration=1150;
+     const t0=performance.now(), duration=850;
      function tick(now){const t=Math.min(1,(now-t0)/duration),ease=(1-Math.cos(Math.PI*t))/2;view.scrollLeft=start+(end-start)*ease;
        if(t<1){motion=requestAnimationFrame(tick);return;}
        motion=0;busy=false;jump(center+selected);
@@ -743,7 +743,7 @@ html:not(.js) .photo-viewport{overflow:hidden}html:not(.js) .photo-track{animati
    view.addEventListener('scroll',()=>{if(busy)return;clearTimeout(settle);settle=setTimeout(normalize,160);},{passive:true});
    window.addEventListener('resize',()=>{cancel();jump(center+selected);},{passive:true});
    reduce.addEventListener('change',()=>{if(reduce.matches){auto=false;cancel();normalize();}buttons();});
-   setInterval(()=>{if(!auto||busy||document.hidden||Date.now()<notBefore)return;const r=view.getBoundingClientRect();if(r.bottom<150||r.top>innerHeight-100||view.matches(':focus-within'))return;notBefore=Date.now()+6100;step(1,false);},300);
+   setInterval(()=>{if(!auto||busy||document.hidden||Date.now()<notBefore)return;const r=view.getBoundingClientRect();if(r.bottom<150||r.top>innerHeight-100||view.matches(':focus-within'))return;notBefore=Date.now()+4700;step(1,false);},300);
    label(0);buttons();jump(center);
    if(options.controls)options.controls.hidden=false;
  }
