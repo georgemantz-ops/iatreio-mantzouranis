@@ -30,14 +30,28 @@
   ],
   "articles": [
     {
-      "title": "Αντιτετανικός ορός ή εμβόλιο τετάνου;",
+      "title": "Έχετε έντονη ή ασυνήθιστη κεφαλαλγία μαζί με πυρετό ή δέκατα;",
+      "text": "Πότε χρειάζεται άμεσα ιατρική αξιολόγηση και ποια σημάδια δεν πρέπει να περιμένουν.",
+      "category": "Σημάδια που χρειάζονται άμεση εκτίμηση",
+      "date": "12 Δεκεμβρίου 2026",
+      "publishedAt": "2026-12-12",
+      "featuredId": "neo-arthro-miniggitida",
+      "redFlag": true,
+      "source": "https://georgemantz-ops.github.io/iatreio-mantzouranis/arthra/kefalalgia-pyretos-miniggitida/",
+      "sourceLabel": "Διαβάστε το άρθρο →",
+      "contact": false
+    },
+    {
+      "title": "Αντιτετανικός ορός ή εμβόλιο τετάνου στο τραύμα;",
       "text": "Τι χρειάζεται μετά από ένα τραύμα, ανάλογα με το είδος του τραύματος και το ιστορικό εμβολιασμού.",
       "category": "Πρόληψη · Φροντίδα τραύματος",
       "date": "12 Δεκεμβρίου 2026",
       "image": "",
       "source": "https://georgemantz-ops.github.io/iatreio-mantzouranis/arthra/antitetanikos-oros-i-emvolio-tetanou/",
       "sourceLabel": "Διαβάστε το άρθρο →",
-      "contact": false
+      "contact": false,
+      "publishedAt": "2026-12-12",
+      "featuredId": "neo-arthro-tetanos"
     },
     {
       "title": "Γιατρέ, να κάνω έναν προληπτικό υπέρηχο κοιλιάς;",
@@ -47,7 +61,9 @@
       "image": "",
       "source": "https://georgemantz-ops.github.io/iatreio-mantzouranis/arthra/proliptikos-yperichos-koilias/",
       "sourceLabel": "Διαβάστε το άρθρο →",
-      "contact": false
+      "contact": false,
+      "publishedAt": "2026-12-12",
+      "featuredId": "neo-arthro-yperichos"
     },
     {
       "title": "Ακτινογραφία ή αξονική θώρακος στους καπνιστές;",
@@ -57,7 +73,9 @@
       "image": "",
       "source": "https://georgemantz-ops.github.io/iatreio-mantzouranis/arthra/aktinografia-i-axoniki-thorakos/",
       "sourceLabel": "Διαβάστε το άρθρο →",
-      "contact": false
+      "contact": false,
+      "publishedAt": "2026-12-12",
+      "featuredId": "neo-arthro-pnevmones"
     },
     {
       "title": "Έναρξη Αντιγριπικού Εμβολιασμού",
