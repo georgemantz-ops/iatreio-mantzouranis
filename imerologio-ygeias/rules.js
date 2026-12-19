@@ -7,7 +7,7 @@ const PREVENTION={
   flu:['Υπουργείο Υγείας · Εμβολιασμοί ενηλίκων 2026–2027','https://www.moh.gov.gr/articles/health/dieythynsh-dhmosias-ygieinhs/emboliasmoi/ethniko-programma-emboliasmwn-epe-enhlikwn/14936-laquo-ethniko-programma-emboliasmwn-enhlikwn-2026-2027-xronodiagramma-kai-systaseis-raquo?dl=1#page=9'],
   cardio:['Υπουργείο Υγείας · Κύκλος καρδιαγγειακών, 30/11/2026','https://www.moh.gov.gr/articles/ministry/grafeio-typoy/press-releases/15007-epanekkinhsh-toy-ethnikoy-programmatos-laquo-prolambanw-raquo-gia-ta-kardiaggeiaka-noshmata-shmera-h-apostolh-sms-se-1-800-000-dikaioyxoys'],
   breast:['Υπουργείο Υγείας · Πρόγραμμα μαστού','https://www.moh.gov.gr/articles/ministry/grafeio-typoy/press-releases/14839-synexizetai-to-laquo-prolambanw-raquo-dwrean-prolhptikes-eksetaseis-mastoy-me-ena-aplo-sms'],
-  cancer:['Εθνικός Ηλεκτρονικός Φάκελος Υγείας · Προγράμματα εντέρου και τραχήλου','https://ehealthrecord.gov.gr/press-releases/ethniko-programa-prolambano']
+  cancer:['Ελλάδα 2.0 · Επίσημη ενημέρωση για έντερο και τράχηλο','https://greece20.gov.gr/sms-prolamvano/']
  },
  programs:[
   {title:'Καρδιαγγειακή πρόληψη',groups:{m:[40,70],w:[50,70]},text:'Για τον κύκλο που ξεκίνησε στις 30/11/2026 ισχύουν άνδρες 40–70 και γυναίκες 50–70 ετών. Ελέγξτε τις προϋποθέσεις και το παραπεμπτικό.',source:'cardio',extra:['Οδηγός του ιατρείου','https://drmantzouranis.gr/prolamvano-kardia/#odigos']},
