@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://drmantzouranis.gr/xartis-ygeias/"><meta name="description" content="Ετοιμάστε μια μικρή λίστα θεμάτων πρόληψης για συζήτηση με τον γιατρό σας."><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self'; style-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Ο δικός μου χάρτης υγείας | Ιατρείο Δρ Γεωργίου Μαντζουράνη</title>
+<link rel="stylesheet" href="style.css"><script defer src="map.js"></script></head><body>
+<main><nav class="crumbs" aria-label="Πλοήγηση ιατρείου"><a href="/">Αρχική ιατρείου</a><a href="/imerologio-ygeias/">Ημερολόγιο υγείας</a></nav>
+<header><div class="top"><svg class="map-icon" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10 16 6l10 4 11-4v24l-11 5-10-4-11 4zm11-4v25m10-21v25"/><path stroke-dasharray="2 4" d="M10 24c6-11 12 0 21-10"/></svg><div><div class="tag">Δρ Γεώργιος Μαντζουράνης · Πάτρα</div><h1>Ο δικός μου χάρτης υγείας</h1></div></div><p>Μια μικρή λίστα με όσα θέλω να συζητήσω στο επόμενο ραντεβού.</p></header>
+<section class="panel" aria-labelledby="pickTitle">
+<h2 id="pickTitle">Τι θέλετε να συζητήσετε;</h2>
+<p class="muted">Όλες οι επιλογές είναι προαιρετικές. Μπορείτε να δείτε πρώτα ένα παράδειγμα.</p>
+<div class="grid"><label>Ηλικιακή ομάδα<select id="age" autocomplete="off"><option value="">Δεν επιλέγω</option><option value="18">18–39</option><option value="40">40–64</option><option value="65">65 και άνω</option></select></label>
+<label>Φύλο<select id="sex" autocomplete="off"><option value="">Δεν επιλέγω</option><option value="f">Γυναίκα</option><option value="m">Άνδρας</option><option value="other">Άλλη επιλογή</option></select></label></div>
+<fieldset><legend>Θέματα που με απασχολούν</legend>
+<label class="pick"><input type="checkbox" id="smoke" autocomplete="off">Κάπνισμα ή διακοπή καπνίσματος</label>
+<label class="pick"><input type="checkbox" id="history" autocomplete="off">Ατομικό ή οικογενειακό ιστορικό</label>
+<label class="pick"><input type="checkbox" id="vaccines" autocomplete="off">Εμβόλια που έχω κάνει ή εκκρεμούν</label>
+</fieldset>
+<div class="actions"><button type="button" class="primary" id="show">Δείτε τον χάρτη</button><button type="button" id="demo">Εικονικό παράδειγμα</button><button type="button" id="reset">Καθαρισμός</button></div>
+<noscript><p>Χρειάζεται JavaScript για τη λίστα. Μπορείτε να ανοίξετε την <a href="https://proliptikes.gov.gr/">επίσημη σελίδα του Εθνικού Προγράμματος Πρόληψης</a>.</p></noscript><p class="note">Δεν ζητά ονοματεπώνυμο ή ΑΜΚΑ. Το εργαλείο δεν αποθηκεύει ούτε στέλνει τις επιλογές.</p>
+</section>
+<section class="panel" id="output" aria-labelledby="resultTitle" hidden>
+<h2 id="resultTitle" tabindex="-1">Για το επόμενο ραντεβού</h2><p id="context" class="muted"></p><ul class="result" id="items"></ul>
+<p>Θέματα για συζήτηση, όχι διάγνωση, παραπεμπτικό ή οδηγία για εξετάσεις και εμβόλια. Η επιλεξιμότητα κρίνεται από το επίσημο πρόγραμμα.</p>
+<a class="link" href="https://www.moh.gov.gr/articles/ministry/grafeio-typoy/press-releases/15007-epanekkinhsh-toy-ethnikoy-programmatos-laquo-prolambanw-raquo-gia-ta-kardiaggeiaka-noshmata" target="_blank" rel="noopener noreferrer">ΠΡΟΛΑΜΒΑΝΩ για την καρδιά · Υπουργείο Υγείας</a>
+</section>
+</main>
+
+</body></html>
