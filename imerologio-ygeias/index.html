@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="el"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://drmantzouranis.gr/imerologio-ygeias/"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Το προληπτικό μου ημερολόγιο | Ιατρείο Δρ Γεωργίου Μαντζουράνη</title>
+<link rel="stylesheet" href="style.css"><script defer src="rules.js"></script><script defer src="calendar.js"></script></head>
+<body><nav class="demo-menu" aria-label="Μενού ιατρείου"><div class="wrap"><a href="/">Αρχική ιατρείου</a><a href="/ergaleia-ygeias/">Εργαλεία υγείας</a><a href="#selection" class="demo-calendar"><img src="health-calendar.svg" alt="" width="24" height="24">Ημερολόγιο υγείας</a></div></nav><header><div class="wrap"><p class="brand">Ιατρείο Δρ Γεωργίου Μαντζουράνη · Πάτρα</p><p class="tag">ΠΡΟΛΗΨΗ · ΘΕΜΑΤΑ ΓΙΑ ΣΥΖΗΤΗΣΗ</p><h1>Το προληπτικό μου ημερολόγιο</h1><p>Τι να συζητήσετε φέτος με τον γιατρό σας.</p></div></header>
+<main class="wrap">
+<section class="panel" aria-labelledby="questions-title"><h2 id="questions-title">Φτιάξτε τη λίστα σας</h2>
+<p>Η ηλικία βοηθά να εμφανιστούν σχετικά θέματα. Το φύλο χρησιμοποιείται προαιρετικά μόνο για να εμφανιστούν τα συγκεκριμένα κριτήρια των προγραμμάτων. Δεν αποθηκεύουμε ούτε στέλνουμε τις επιλογές σας.</p>
+<form id="selection" hidden>
+<div class="fields"><label>Ηλικία σε έτη<input id="age" type="number" inputmode="numeric" min="18" max="120" step="1" autocomplete="off" placeholder="π.χ. 55" required></label>
+<label>Φύλο (προαιρετικό)<select id="sex" autocomplete="off"><option value="">Δεν επιθυμώ να δηλώσω</option><option value="w">Γυναίκα</option><option value="m">Άνδρας</option></select></label></div>
+<button type="submit">Δείτε τα θέματα πρόληψης</button></form>
+<noscript><p>Για τα επίσημα κριτήρια επισκεφθείτε το <a href="https://proliptikes.gov.gr/">Εθνικό Πρόγραμμα Πρόληψης</a>.</p></noscript></section>
+<section id="results" class="panel" hidden aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">Θέματα για το ραντεβού</h2><p id="chosen" class="tag"></p>
+<div id="discussion" class="cards"></div>
+<h3>Ηλικιακά όρια προγραμμάτων ΠΡΟΛΑΜΒΑΝΩ</h3><div id="programs" class="cards"></div><p><a href="https://proliptikes.gov.gr/">Δείτε όλα τα προγράμματα και τις προϋποθέσεις τους</a>.</p>
+<aside><strong>Γενική ενημέρωση, όχι ατομική σύσταση.</strong><p>Η λίστα δεν επιβεβαιώνει δικαίωμα συμμετοχής και δεν αντικαθιστά το ιστορικό ή την ιατρική αξιολόγηση. Τα ηλικιακά όρια των προγραμμάτων μπορεί να αλλάξουν. Ελέγχετε πάντα την επίσημη πλατφόρμα.</p><p id="review"></p></aside>
+<div class="actions"><a class="call" href="tel:+302610313141">Καλέστε για ραντεβού πρόληψης</a><button type="button" class="secondary" id="calendar-toggle" aria-expanded="false" aria-controls="calendar">Προσθήκη στο ημερολόγιο</button></div>
+<form id="calendar" hidden><label for="when">Ημερομηνία υπενθύμισης</label><input id="when" type="date" autocomplete="off" required><p>Το αρχείο γράφει μόνο «Συζήτηση πρόληψης». Δεν κλείνει ραντεβού και δεν περιλαμβάνει ηλικία, φύλο ή εξετάσεις.</p><button type="submit">Λήψη αρχείου ημερολογίου</button></form>
+<p id="status" role="status"></p></section>
+</main><footer class="wrap">Δρ Γεώργιος Μαντζουράνης · Αγίου Ιωάννη Πράτσικα 87, Πάτρα</footer></body></html>
