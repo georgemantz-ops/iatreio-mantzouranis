@@ -1,6 +1,6 @@
 (()=>{const $=id=>document.getElementById(id);
 const fields=['age','sex','smoke','history','vaccines'];
-function render(){
+function render(focusResult=false){
  const age=$('age').value, sex=$('sex').value;
  const cards=[
   ['Προληπτικός έλεγχος','Ποιες προηγούμενες εξετάσεις να φέρω; Με βάση την ηλικία και το ιστορικό μου, τι έχει νόημα να συζητήσουμε;']
@@ -18,10 +18,10 @@ function render(){
  }
  $('items').replaceChildren(fragment);
  $('context').textContent=[age&&$('age').selectedOptions[0].textContent,sex&&$('sex').selectedOptions[0].textContent].filter(Boolean).join(' · ');
- $('output').hidden=false;$('resultTitle').focus();
+ $('output').hidden=false;if(focusResult)$('resultTitle').focus();
 }
-$('show').addEventListener('click',render);
-$('demo').addEventListener('click',()=>{$('age').value='40';$('sex').value='f';$('smoke').checked=true;$('history').checked=false;$('vaccines').checked=true;render()});
-$('reset').addEventListener('click',()=>{for(const id of fields){const e=$(id);if(e.type==='checkbox')e.checked=false;else e.selectedIndex=0} $('output').hidden=true;$('items').replaceChildren();$('context').textContent='';$('age').focus()});
-fields.forEach(id=>$(id).addEventListener('change',()=>{$('output').hidden=true}));
+$('demo').addEventListener('click',()=>{$('age').value='40';$('sex').value='f';$('smoke').checked=true;$('history').checked=false;$('vaccines').checked=true;render(true)});
+$('reset').addEventListener('click',()=>{for(const id of fields){const e=$(id);if(e.type==='checkbox')e.checked=false;else e.selectedIndex=0} render();$('age').focus()});
+fields.forEach(id=>$(id).addEventListener('change',()=>render()));
+render();
 })();
