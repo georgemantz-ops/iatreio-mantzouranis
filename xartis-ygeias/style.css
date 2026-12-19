@@ -27,3 +27,5 @@ button[aria-pressed=true]{background:#e5f4ee;border:2px solid var(--teal)}
 @media(max-width:345px){.grid{grid-template-columns:1fr}}
 
 .crumbs{display:flex;flex-wrap:wrap;gap:8px 18px;padding:8px 4px}.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:#0b5b54;font-weight:680}
+
+.map-next{margin:14px 0 10px}.map-next-button{background:var(--deep);color:#fff;border-color:var(--deep);text-decoration:none;padding-inline:14px}.map-next-button:hover{text-decoration:underline}
