@@ -47,7 +47,7 @@
 <p>Το βίντεο δεν έχει ήχο. Η λίστα προετοιμασίας βρίσκεται αμέσως παρακάτω.</p>
 <noscript><p><a href="/assets/proetoimasia-rantevou.mp4">Άνοιγμα βίντεο (MP4)</a></p></noscript>
 </details>
-<script>(()=>{const d=document.getElementById('video-rantevou-details'),v=document.getElementById('video-rantevou-player');d.addEventListener('toggle',()=>{if(d.open&&!v.hasAttribute('src')){v.src='/assets/proetoimasia-rantevou.mp4';v.preload='metadata';}else if(!d.open){v.pause();}});})();</script>
+<script>(()=>{const d=document.getElementById('video-rantevou-details'),v=document.getElementById('video-rantevou-player');d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();d.open=!d.open;if(!d.open){v.pause();return;}if(!v.hasAttribute('src'))v.src='/assets/proetoimasia-rantevou.mp4';v.play().catch(()=>{/* Native play controls remain available. */});});})();</script>
 </section>
 <section id="karta-rantevou" class="visit-card-callout" aria-labelledby="visit-card-title">
 <h2 id="visit-card-title">Τι να έχετε μαζί σας</h2>
