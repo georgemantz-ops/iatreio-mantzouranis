@@ -1,0 +1,7 @@
+.gm-related{box-sizing:border-box;max-width:820px;margin:28px auto;padding:0 16px;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.gm-related b{display:block;margin:0 0 10px;color:#15364a;font-size:1.05rem}
+.gm-related div{display:flex;flex-wrap:wrap;gap:10px}
+.gm-related a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 14px;border:1px solid #b9d3d0;border-radius:10px;background:#fff;color:#075e58;font-weight:650;text-decoration:none}
+.gm-related a:hover{text-decoration:underline}
+.gm-related a:focus-visible{outline:3px solid #075e58;outline-offset:2px}
+@media print{.gm-related{display:none!important}}
