@@ -4,6 +4,9 @@ on:
     - cron: '23 3 * * *'
     - cron: '53 11 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['_simera/**', '.github/workflows/simera.yml']
 permissions:
   contents: write
 concurrency: simera
