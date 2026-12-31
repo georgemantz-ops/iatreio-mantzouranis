@@ -90,3 +90,5 @@ body{padding-bottom:78px}.bar{display:grid;grid-template-columns:1fr 1fr;gap:10p
 .tool{padding:1.6rem;border:2px solid var(--line);border-radius:20px;margin:1rem 0}.tool h2{margin-top:0!important;font-size:1.6rem}
 @media(max-width:760px){.tool{padding:1.1rem}}
 @media print{body:has(.bp-print #bp-printed-rows:not(:empty)) main,body:has(.bp-print #bp-printed-rows:not(:empty))>*:not(.bp-print){display:none!important}.bp-print:has(#bp-printed-rows:not(:empty)){display:block!important;color:#111}.bp-print table{width:100%;border-collapse:collapse}.bp-print th,.bp-print td{border-bottom:1px solid #bbb;padding:5pt;text-align:left}}
+/* υγεία σήμερα */
+.tdy{background:var(--pale)}.tdy a{display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;align-items:baseline;padding:1.05rem 0;color:var(--navy);text-decoration:none;font-size:1.15rem;min-height:44px}.tdy span{text-decoration:underline;text-underline-offset:5px}
