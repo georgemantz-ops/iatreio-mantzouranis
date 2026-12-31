@@ -44,9 +44,16 @@ $('nx').hidden=days.length<2;$('n').innerHTML=days.slice(1).map(z=>`<li><b>${cap
 const t=`Υγεία σήμερα στην Πάτρα, ${day(x.d,{day:'numeric',month:'long'})}\n${r.title}. ${r.lead}`,u='https://drmantzouranis.gr/ygeia-simera/';$('q').textContent=t;$('vb').href='viber://forward?text='+encodeURIComponent(t+'\n'+u);
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(t+'\n'+u);$('cs').textContent='Αντιγράφηκε'}catch{const g=document.createRange();g.selectNodeContents($('q'));getSelection().removeAllRanges();getSelection().addRange(g);$('cs').textContent='Αντιγράψτε το επιλεγμένο κείμενο'}};$('cs').textContent='';
 $('wait').hidden=true;$('live').hidden=false}
+// Ιοί: εβδομαδιαία στοιχεία. Κρύβονται αν περάσουν 24 ημέρες από το τέλος της εβδομάδας.
+function wk(w){const[y,n]=w.split('-W').map(Number),d=new Date(Date.UTC(y,0,4));d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7+(n-1)*7+6);return d}
+const span=w=>{const e=wk(w),b=new Date(e-5184e5),f=(d,o)=>d.toLocaleDateString('el-GR',{timeZone:'UTC',...o});return b.getUTCMonth()===e.getUTCMonth()?`${b.getUTCDate()}–${f(e,{day:'numeric',month:'long'})}`:`${f(b,{day:'numeric',month:'long'})} – ${f(e,{day:'numeric',month:'long'})}`};
+function virus(V,now){const fresh=w=>w&&now-wk(w)<24*864e5,ws=V&&V.weeks||[],a=ws[ws.length-1],b=ws[ws.length-2],l=V&&V.lymata,A=a&&fresh(a.week),B=l&&fresh(l.week);$('vi').hidden=!(A||B);if(!A&&!B)return;
+const pc=n=>(n+'').replace('.',','),h=(t,k)=>{const top=Math.max(...ws.map(w=>Math.max(w.hosp_flu,w.hosp_covid)),1);return`<div><h3>${t}</h3><b>${Math.round(a[k])} <small>νέες νοσηλείες</small></b><div class="vb" aria-hidden="true">${ws.map((w,i)=>`<i style="height:${Math.max(3,w[k]/top*100)}%"${i===ws.length-1?' class="a"':''}></i>`).join('')}</div><p>${b?'Προηγούμενη εβδομάδα: '+Math.round(b[k])+'. ':''}Θετικό το ${pc(a[k.replace('hosp','pos')])}% των δειγμάτων σε ιατρεία.</p></div>`};
+$('vg').innerHTML=(B?`<div class="ly"><h3>Κορωνοϊός στα λύματα της Πάτρας</h3><b>${l.level}</b><p>${l.trend} σε σχέση με την προηγούμενη εβδομάδα (${l.change>0?'+':''}${pc(l.change)}%).${l.flu_change==null?'':`<br>Γρίπη Α στα λύματα: ${l.flu_change>0?'+':''}${pc(l.flu_change)}% σε μία εβδομάδα.`}<br>Εβδομάδα ${span(l.week)}, ΕΟΔΥ.</p></div>`:'')+(A?h('Γρίπη, όλη η Ελλάδα','hosp_flu')+h('COVID-19, όλη η Ελλάδα','hosp_covid'):'');
+$('vw').textContent=A?`Οι νοσηλείες αφορούν την εβδομάδα ${span(a.week)}. Οι στήλες δείχνουν τις τελευταίες ${ws.length} εβδομάδες.`:''}
 const fail=()=>{$('wait').textContent='Δεν υπάρχουν στοιχεία για σήμερα. Δοκιμάστε ξανά αργότερα.'};
-window.SIMERA={show,read};
+window.SIMERA={show,read,virus};
 if(window.SIMERA_DEMO)return;
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Athens'});
-fetch('https://raw.githubusercontent.com/georgemantz-ops/iatreio-mantzouranis/simera-data/simera.json',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():Promise.reject()).then(D=>{const a=D.days.filter(x=>x.d>=today);if(!a.length||a[0].d!==today)return fail();show(a)}).catch(fail);
+fetch('https://raw.githubusercontent.com/georgemantz-ops/iatreio-mantzouranis/simera-data/simera.json',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():Promise.reject()).then(D=>{const a=D.days.filter(x=>x.d>=today);if(!a.length||a[0].d!==today)return fail();show(a);virus(D.virus,Date.now())}).catch(fail);
 })();

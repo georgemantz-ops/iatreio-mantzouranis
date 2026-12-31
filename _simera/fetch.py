@@ -1,6 +1,6 @@
 """Παίρνει την πρόγνωση για την Πάτρα από το ανοιχτό αρχείο του Open-Meteo (CC BY 4.0) και γράφει ένα μικρό JSON.
 Αν κάτι λείπει ή δεν στέκει, σταματά με σφάλμα και μένει το προηγούμενο αρχείο."""
-import json, math, sys, time, urllib.request
+import csv, io, json, math, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -49,6 +49,21 @@ def series(model, var, first, last):
     return out
 
 
+def viruses():
+    """Εβδομαδιαία στοιχεία για όλη την Ελλάδα από το ECDC, και τα λύματα της Πάτρας που γράφονται με το χέρι στο lymata.json."""
+    base = 'https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/'
+    want = {('nonSentinelSeverity', 'hospitaladmissions'): 'hosp', ('sentinelTestsDetectionsPositivity', 'positivity'): 'pos'}
+    names, out = {'Influenza': 'flu', 'SARS-CoV-2': 'covid', 'RSV': 'rsv'}, {}
+    for (file, ind), key in want.items():
+        for r in csv.DictReader(io.StringIO(Http().cat_file(base + file + '.csv').decode())):
+            if (r['countryname'], r['indicator'], r['age']) == ('Greece', ind, 'total') and r['pathogen'] == r['pathogentype'] and r['pathogen'] in names:
+                w, k = out.setdefault(r['yearweek'], {}), key + '_' + names[r['pathogen']]
+                w[k] = max(w.get(k, 0), float(r['value']))
+    full = [dict(week=w, **v) for w, v in sorted(out.items()) if {'hosp_flu', 'hosp_covid', 'pos_flu', 'pos_covid'} <= set(v)]
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lymata.json')) as f:
+        return {'weeks': full[-8:], 'lymata': json.load(f)}
+
+
 def main(path, start=None, count=4):
     start = start or datetime.now(TZ).date()
     days = [start + timedelta(d) for d in range(count)]
@@ -73,8 +88,13 @@ def main(path, start=None, count=4):
         res.append(o)
     if not res:
         sys.exit('δεν υπάρχουν πλήρη στοιχεία για σήμερα')
+    try:
+        virus = viruses()
+    except Exception as e:
+        print('χωρίς στοιχεία ιών', e, file=sys.stderr)
+        virus = None
     with open(path, 'w') as f:
-        json.dump({'updated': datetime.now(timezone.utc).isoformat(timespec='minutes'), 'days': res}, f)
+        json.dump({'updated': datetime.now(timezone.utc).isoformat(timespec='minutes'), 'days': res, 'virus': virus}, f)
     print(open(path).read())
 
 
