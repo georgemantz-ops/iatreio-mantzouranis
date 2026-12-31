@@ -8,8 +8,9 @@ const big=$('big'),K='clinic-home-large-text',sz=on=>{document.documentElement.c
 let on=false;try{on=localStorage.getItem(K)==='1'}catch{}sz(on);
 if(big)big.onclick=()=>{on=!on;sz(on);try{localStorage.setItem(K,on?'1':'0')}catch{}};
 // Ώρα Πάτρας, όπου κι αν βρίσκεται ο επισκέπτης. EX: ημέρες με άλλο ωράριο.
-const EX={'2026-12-31':['10:00','16:00'],'2027-01-01':null,'2027-01-06':null},p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),k=`${p.year}-${p.month}-${p.day}`,now=`${p.hour}:${p.minute}`,wd=new Date(k+'T12:00Z').getUTCDay(),h=k in EX?EX[k]:wd%6?['16:30','20:45']:null,s=$('st');
+const EX={'2026-12-31':null,'2027-01-01':null,'2027-01-06':null},p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),k=`${p.year}-${p.month}-${p.day}`,now=`${p.hour}:${p.minute}`,wd=new Date(k+'T12:00Z').getUTCDay(),h=k in EX?EX[k]:wd%6?['16:30','20:45']:null,s=$('st');
 if(s&&h&&now<h[1]){const o=now>=h[0];s.classList.toggle('on',o);s.lastElementChild.textContent=o?`Ανοιχτά τώρα, έως ${h[1]}`:`Σήμερα ${h[0]}–${h[1]}`}
+if(s&&k in EX&&!h){s.classList.remove('on');s.lastElementChild.textContent='Σήμερα κλειστά'}
 if(k>'2027-01-06')document.querySelectorAll('[data-holiday-hours]').forEach(e=>e.hidden=true);
 // Πινέζα στο κινητό
 const d=$('share');if(d){const ok=d.querySelector('.ok'),url=d.dataset.url,text=d.dataset.text;
