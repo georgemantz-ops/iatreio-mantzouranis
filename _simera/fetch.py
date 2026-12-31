@@ -1,0 +1,82 @@
+"""Παίρνει την πρόγνωση για την Πάτρα από το ανοιχτό αρχείο του Open-Meteo (CC BY 4.0) και γράφει ένα μικρό JSON.
+Αν κάτι λείπει ή δεν στέκει, σταματά με σφάλμα και μένει το προηγούμενο αρχείο."""
+import json, math, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+from omfiles import OmFileReader
+
+BASE = 'https://openmeteo.s3.amazonaws.com/data/'
+LAT, LON, TZ = 38.2466, 21.7346, ZoneInfo('Europe/Athens')
+# μοντέλο: ώρες ανά αρχείο, πλάτος και μήκος πρώτου κελιού, βήμα πλάτους και μήκους (το CAMS Ευρώπης αρχίζει από βορρά)
+CAMS, UV, METEO = ('cams_europe', 193, 71.95, -24.95, -.1, .1), ('cams_global', 217, -90, -180, .4, .4), ('meteofrance_arpege_europe', 186, 20, -32, .1, .1)
+# όνομα: μοντέλο, μεταβλητή, υπολογισμός, λογικά όρια
+VARS = {'pm10': (CAMS, 'pm10', 'mean', 0, 3000), 'dust': (CAMS, 'dust', 'mean', 0, 3000), 'olive': (CAMS, 'olive_pollen', 'mean', 0, 5000),
+        'grass': (CAMS, 'grass_pollen', 'mean', 0, 5000), 'alder': (CAMS, 'alder_pollen', 'mean', 0, 5000), 'birch': (CAMS, 'birch_pollen', 'mean', 0, 5000),
+        'mugwort': (CAMS, 'mugwort_pollen', 'mean', 0, 5000), 'ragweed': (CAMS, 'ragweed_pollen', 'mean', 0, 5000),
+        'uv': (UV, 'uv_index', 'max', 0, 16), 'tmax': (METEO, 'temperature_2m', 'max', -15, 50), 'tmin': (METEO, 'temperature_2m', 'min', -15, 50)}
+
+
+class Http:
+    def _get(self, req):
+        for i in range(3):
+            try:
+                return urllib.request.urlopen(req, timeout=20)
+            except Exception:
+                if i == 2:
+                    raise
+                time.sleep(2)
+
+    def size(self, path):
+        with self._get(urllib.request.Request(path, method='HEAD')) as r:
+            return int(r.headers['content-length'])
+
+    def cat_file(self, path, start=None, end=None, **_):
+        with self._get(urllib.request.Request(path, headers={'Range': f'bytes={start or 0}-{end - 1 if end else ""}'})) as r:
+            return r.read()
+
+
+def series(model, var, first, last):
+    name, n, lat0, lon0, dy, dx = model
+    y, x, out = round((LAT - lat0) / dy), round((LON - lon0) / dx), {}
+    for c in range(first // n, last // n + 1):
+        try:
+            a = OmFileReader.from_fsspec(Http(), f'{BASE}{name}/{var}/chunk_{c}.om')[y, x, :]
+        except Exception as e:
+            print('λείπει', name, var, c, e, file=sys.stderr)
+            continue
+        out.update((c * n + i, float(v)) for i, v in enumerate(a.ravel()) if not math.isnan(v))
+    return out
+
+
+def main(path, start=None, count=4):
+    start = start or datetime.now(TZ).date()
+    days = [start + timedelta(d) for d in range(count)]
+    hours = {d: [int(datetime(d.year, d.month, d.day, h, tzinfo=TZ).timestamp()) // 3600 for h in range(24)] for d in days}
+    first, last = hours[days[0]][0], hours[days[-1]][-1]
+    keys, res = sorted({(m, v) for m, v, *_ in VARS.values()}), []
+    with ThreadPoolExecutor(6) as pool:
+        cache = dict(zip(keys, pool.map(lambda k: series(*k, first, last), keys)))
+    for d in days:
+        o = {'d': d.isoformat()}
+        for k, (m, v, how, lo, hi) in VARS.items():
+            a = [cache[m, v][h] for h in hours[d] if h in cache[m, v]]
+            if len(a) < 21:
+                continue
+            z = {'mean': sum(a) / len(a), 'max': max(a), 'min': min(a)}[how]
+            if not lo - .5 <= z <= hi:
+                sys.exit(f'τιμή εκτός ορίων: {k} {z}')
+            o[k] = round(max(z, 0) if lo == 0 else z, 1)
+        if len(o) < len(VARS) + 1:
+            print('ελλιπής ημέρα', o, file=sys.stderr)
+            break
+        res.append(o)
+    if not res:
+        sys.exit('δεν υπάρχουν πλήρη στοιχεία για σήμερα')
+    with open(path, 'w') as f:
+        json.dump({'updated': datetime.now(timezone.utc).isoformat(timespec='minutes'), 'days': res}, f)
+    print(open(path).read())
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

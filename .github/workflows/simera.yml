@@ -1,0 +1,28 @@
+name: Υγεία σήμερα στην Πάτρα
+on:
+  schedule:
+    - cron: '23 3 * * *'
+    - cron: '53 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: simera
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          pip install --only-binary :all: -r _simera/requirements.txt
+      - run: mkdir out && python _simera/fetch.py out/simera.json
+      # Γράφει μόνο στον κλάδο simera-data, με ένα commit κάθε φορά. Το site δεν αλλάζει.
+      - run: |
+          cd out
+          git init -q -b simera-data
+          git add simera.json
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Στοιχεία ημέρας"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" simera-data
