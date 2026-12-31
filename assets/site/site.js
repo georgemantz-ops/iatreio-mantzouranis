@@ -44,4 +44,12 @@ if(v==='home')b.prepend(...extra.slice(0,2).map(a=>{const k=el('a');k.href='/ana
 if(v==='cards')b.replaceChildren(...ars.filter(art).map(a=>{const o=old.get(ck(a));if(o)return o;const k=el('a');k.href=url(a.source);k.append(el('small',nice(a.date||'')),el('b',a.title),a.text||'');return k}));
 if(v==='tips')b.replaceChildren(...ars.filter(a=>!art(a)).map(a=>{const o=old.get(ck(a));if(o)return o;const d=el('details');d.append(el('summary',a.title));return fill(d,a)}))}
 }).catch(()=>{});
+// Μετρητής: μόνο ημερήσια σύνολα, χωρίς cookies ή αναγνωριστικά. Όχι στα εργαλεία υγείας (σελίδες με CSP).
+// Για να μη μετριέται η δική σας συσκευή, ανοίξτε μία φορά το /#xoris-metrisi
+try{if(location.hash==='#xoris-metrisi'){localStorage.setItem('xoris-metrisi','1');alert('Οι επισκέψεις από αυτή τη συσκευή δεν θα μετρώνται.')}
+if(location.hostname==='drmantzouranis.gr'&&!navigator.globalPrivacyControl&&!localStorage.getItem('xoris-metrisi')&&!document.querySelector('meta[http-equiv="Content-Security-Policy"]')){
+const path=location.pathname.replace(/index\.html$/,''),hit=(k,n=path)=>{fetch('https://metritis.drmantzouranis.workers.dev/m',{method:'POST',body:k+' '+n,mode:'no-cors',credentials:'omit',referrerPolicy:'origin',keepalive:true}).catch(()=>{})},
+go=()=>{hit('view');let r='';try{r=new URL(document.referrer).hostname}catch{}if(r!==location.hostname)hit('visit',!r?'direct':/(^|\.)google\./.test(r)?'google':/(^|\.)(facebook\.com|fb\.me)$/.test(r)?'facebook':/(^|\.)instagram\.com$/.test(r)?'instagram':/(^|\.)(bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org)$/.test(r)?'search':'other')};
+if(document.prerendering)document.addEventListener('prerenderingchange',go,{once:true});else go();
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href],[data-share]');if(!a)return;const h=a.getAttribute('href')||'';if(h.startsWith('tel:'))hit('call');else if(h.startsWith('https://www.google.com/maps/'))hit('map');else if('share' in a.dataset)hit('share')},true)}}catch{}
 })();
